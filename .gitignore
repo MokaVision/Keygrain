@@ -1,0 +1,7 @@
+.build/
+dist/
+.DS_Store
+node_modules/
+desktop/key-events
+desktop/key-events.exe
+desktop/key-events.obj

@@ -1,0 +1,37 @@
+{
+  "name": "keygrain",
+  "productName": "Keygrain",
+  "version": "1.4.4",
+  "description": "Offline mechanical keyboard sounds and a typing test.",
+  "private": true,
+  "main": "desktop/main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test Tests/*.test.mjs",
+    "package": "node desktop/build-input.cjs && electron-builder --publish never"
+  },
+  "devDependencies": {
+    "electron": "45.5.0",
+    "electron-builder": "26.18.1"
+  },
+  "build": {
+    "appId": "app.keygrain.desktop",
+    "directories": { "output": "dist/desktop", "buildResources": "desktop" },
+    "files": ["desktop/*", "!desktop/key-events*", "!desktop/build-input.cjs", "Shared/Practice/*"],
+    "extraResources": [
+      { "from": "Support/SoundPacks", "to": "SoundPacks" }
+    ],
+    "npmRebuild": false,
+    "win": {
+      "target": "nsis",
+      "artifactName": "Keygrain-${version}-windows-${arch}.exe",
+      "extraResources": [{ "from": "desktop/key-events.exe", "to": "key-events.exe" }]
+    },
+    "linux": {
+      "target": "AppImage",
+      "category": "Utility",
+      "artifactName": "Keygrain-${version}-linux-${arch}.${ext}",
+      "extraResources": [{ "from": "desktop/key-events", "to": "key-events" }]
+    }
+  }
+}

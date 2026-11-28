@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'">
+  <title>Keygrain</title>
+  <link rel="stylesheet" href="../Shared/Practice/practice.css">
+  <link rel="stylesheet" href="desktop.css">
+  <script src="renderer.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Keygrain</h1>
+      <nav aria-label="Keygrain">
+        <button id="open-mixer" aria-pressed="true">Mixer</button>
+        <button id="open-practice" aria-pressed="false">Typing Test</button>
+      </nav>
+    </header>
+    <section id="mixer" aria-label="Mixer">
+      <div class="preview">
+        <div>
+          <label for="profile">Sound profile</label>
+          <select id="profile"></select>
+          <p id="profile-detail"></p>
+        </div>
+        <button id="preview">Play preview</button>
+      </div>
+      <div class="controls">
+        <label class="volume" for="volume">Volume <output id="volume-value" for="volume"></output></label>
+        <input id="volume" type="range" min="0" max="250">
+        <label><input type="checkbox" id="sounds"> Typing sounds</label>
+        <label><input type="checkbox" id="releases"> Key release sounds</label>
+        <label><input type="checkbox" id="stereo"> Stereo positioning</label>
+        <label id="global-option" hidden><input type="checkbox" id="global"> Sounds in other apps</label>
+      </div>
+      <p id="status" role="status">Loading sound library…</p>
+    </section>
+    <iframe id="practice-frame" title="Typing Test" hidden></iframe>
+  </main>
+</body>
+</html>

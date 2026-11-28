@@ -1,0 +1,14 @@
+nav { display: flex; gap: 7px; }
+#open-practice { background: var(--accent); border-color: var(--accent); color: #131517; font-weight: 600; }
+body.practice #open-mixer { border-color: var(--accent); }
+.preview, .controls { border: 1px solid #424c43; border-radius: 12px; padding: 20px; }
+.preview { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: #1a211e; margin-block: 22px 14px; }
+.preview p { color: var(--muted); margin-block: 8px 0; }
+.preview button { flex-shrink: 0; }
+select { display: block; width: min(42vw, 350px); font: inherit; margin-top: 7px; background: #202622; color: inherit; border: 1px solid #4b534e; border-radius: 7px; padding: 7px; }
+.controls { display: grid; gap: 12px; background: #191d1c; }
+.volume { display: flex; justify-content: space-between; }
+input { accent-color: var(--accent); }
+#status { color: var(--muted); font-size: 13px; }
+#practice-frame { width: 100%; height: 440px; border: 0; margin-top: 12px; }
+body.practice main { padding-bottom: 0; }

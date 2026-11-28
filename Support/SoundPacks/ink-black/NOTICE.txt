@@ -1,0 +1,4 @@
+Gateron Ink Black recordings by Thomas Lai, distributed under the MIT license.
+https://github.com/kamillobinski/thock-soundpacks/tree/main/keyboard/gateron/tplai/ink_black
+
+Keygrain trimmed, leveled, and converted these recordings to indexed 48 kHz mono PCM.

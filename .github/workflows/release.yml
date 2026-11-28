@@ -1,0 +1,77 @@
+name: Build Keygrain
+
+on:
+  pull_request:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  packages:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-15
+            name: macos-universal
+            file: dist/Keygrain.zip
+          - runner: windows-2025
+            name: windows-x64
+            options: --win --x64
+            file: dist/desktop/Keygrain-*-windows-x64.exe
+          - runner: ubuntu-24.04
+            name: linux-x64
+            options: --linux --x64
+            file: dist/desktop/Keygrain-*-linux-x86_64.AppImage
+          - runner: ubuntu-24.04-arm
+            name: linux-arm64
+            options: --linux --arm64
+            file: dist/desktop/Keygrain-*-linux-arm64.AppImage
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm test
+      - if: runner.os == 'macOS'
+        run: ./build.sh
+      - if: runner.os != 'macOS'
+        run: npm ci
+      - if: runner.os == 'Windows'
+        uses: ilammy/msvc-dev-cmd@v1
+      - if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libxtst-dev
+      - if: runner.os != 'macOS'
+        run: npm run package -- ${{ matrix.options }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.name }}
+          path: ${{ matrix.file }}
+          if-no-files-found: error
+
+  release:
+    if: github.ref_type == 'tag'
+    needs: packages
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: release
+          merge-multiple: true
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          mv release/Keygrain.zip "release/Keygrain-${RELEASE_TAG#v}-macos-universal.zip"
+          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then exit 0; fi
+          gh release create "$RELEASE_TAG" release/* --verify-tag --generate-notes

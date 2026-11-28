@@ -1,0 +1,7 @@
+Wallhack K-001 by enxircy
+Keyboard recording by Euphrao's stuff
+Original recording: https://www.youtube.com/watch?v=ZIKtB6RmU_Y
+Pack and license: https://mechvibes.com/sound-packs/wallhack-k-001
+CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
+
+Keygrain converted the audio to 48 kHz mono PCM and adapted the key mappings.
