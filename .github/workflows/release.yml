@@ -22,6 +22,12 @@ jobs:
             name: windows-x64
             options: --win --x64
             file: dist/desktop/Keygrain-*-windows-x64.exe
+          - runner: windows-2025
+            name: windows-x86
+            msvc_arch: amd64_x86
+            # Electron 43 is the last line with a 32-bit Windows runtime.
+            options: --win --ia32 -c.electronVersion=43.8.13
+            file: dist/desktop/Keygrain-*-windows-x86.exe
           - runner: ubuntu-24.04
             name: linux-x64
             options: --linux --x64
@@ -44,12 +50,30 @@ jobs:
         run: npm ci
       - if: runner.os == 'Windows'
         uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: ${{ matrix.msvc_arch || 'x64' }}
       - if: runner.os == 'Linux'
         run: |
           sudo apt-get update
           sudo apt-get install -y libxtst-dev
       - if: runner.os != 'macOS'
         run: npm run package -- ${{ matrix.options }}
+      - if: matrix.name == 'windows-x86'
+        name: Verify the x86 installer
+        shell: pwsh
+        run: |
+          $installer = Get-Item dist/desktop/Keygrain-*-windows-ia32.exe
+          $installDir = Join-Path $env:RUNNER_TEMP 'keygrain-x86'
+          $process = Start-Process -FilePath $installer.FullName -ArgumentList "/S /D=$installDir" -Wait -PassThru
+          if ($process.ExitCode -ne 0) { throw "Installer exited with $($process.ExitCode)" }
+          foreach ($path in @('Keygrain.exe', 'resources/key-events.exe')) {
+            $bytes = [System.IO.File]::ReadAllBytes((Join-Path $installDir $path))
+            $header = [BitConverter]::ToInt32($bytes, 0x3c)
+            if ([BitConverter]::ToUInt16($bytes, $header + 4) -ne 0x014c) {
+              throw "$path is not a 32-bit x86 executable"
+            }
+          }
+          Rename-Item $installer.FullName ($installer.Name -replace '-ia32\.exe$', '-x86.exe')
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.name }}

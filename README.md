@@ -10,11 +10,14 @@ Download the build for your operating system from this repository’s Releases p
 | --- | --- | --- |
 | macOS 14+ (Apple silicon and Intel) | macOS universal ZIP | Across apps after granting Input Monitoring |
 | Windows x64 | Windows setup EXE | Across apps with **Sounds in other apps** enabled |
+| Windows 10, 32-bit (x86) | Windows x86 setup EXE | Across apps with **Sounds in other apps** enabled |
 | Linux x64 and ARM64 | Linux AppImage | Across apps on X11 with **Sounds in other apps** enabled. On Wayland, playback works inside Keygrain. |
 
 On macOS, extract the ZIP and move Keygrain to Applications. On Windows, run the setup EXE. On Linux, open the AppImage’s Properties in your file manager, allow it to run as a program, then double-click it. Docker and developer tools are unnecessary for these downloads. Public macOS and Windows builds are currently packaged without platform notarization or a Windows signing certificate. Mac users can also build locally with their own signing identity.
 
 The Windows and Linux editions include the bundled sound packs, volume and stereo controls, key-release playback for packs with release clips, and a tray menu. Custom sound pack import is available on macOS.
+
+The Windows x86 edition uses Electron 43, the final Electron series with 32-bit Windows builds. Upstream support for that series is scheduled to end in January 2027. [Electron release schedule](https://releases.electronjs.org/schedule)
 
 ## Typing Test
 
