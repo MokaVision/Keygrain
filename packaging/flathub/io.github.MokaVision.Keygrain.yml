@@ -30,7 +30,6 @@ modules:
       - type: file
         path: io.github.MokaVision.Keygrain.desktop
       - type: file
-      - type: file
         path: ../../desktop/icon.png
       - type: file
         only-arches: [x86_64]
