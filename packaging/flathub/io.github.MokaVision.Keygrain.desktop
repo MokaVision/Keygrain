@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name=Keygrain
+Comment=Play mechanical keyboard sounds as you type
+Exec=keygrain
+Icon=io.github.MokaVision.Keygrain
+Terminal=false
+Type=Application
+Categories=Utility;
+Keywords=Keyboard;Typing;Sound;
+StartupWMClass=Keygrain

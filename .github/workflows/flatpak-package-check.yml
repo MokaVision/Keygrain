@@ -1,0 +1,30 @@
+name: Check Keygrain Flatpak packaging
+on:
+  push:
+    branches: [codex/flathub-package-check]
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    container:
+      image: ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-26.08
+      options: --privileged
+    steps:
+      - uses: actions/checkout@v5
+      - uses: flatpak/flatpak-github-actions/flatpak-builder@v6
+        with:
+          bundle: keygrain-dev.flatpak
+          manifest-path: packaging/flathub/io.github.MokaVision.Keygrain.yml
+      - name: Check runtime dependencies
+        run: |
+          flatpak run --command=sh --user io.github.MokaVision.Keygrain -ec '
+            test -x /app/lib/keygrain/keygrain
+            test -f /app/lib/keygrain/resources/app.asar
+            test -x /app/lib/keygrain/resources/key-events
+            test -x /app/bin/zypak-wrapper
+            for executable in /app/lib/keygrain/keygrain /app/lib/keygrain/resources/key-events; do
+              ldd "$executable"
+              if ldd "$executable" | grep -q "not found"; then exit 1; fi
+            done
+          '

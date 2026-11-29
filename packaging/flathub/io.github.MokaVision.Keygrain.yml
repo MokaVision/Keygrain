@@ -1,0 +1,40 @@
+app-id: io.github.MokaVision.Keygrain
+runtime: org.freedesktop.Platform
+runtime-version: '26.08'
+sdk: org.freedesktop.Sdk
+base: org.electronjs.Electron2.BaseApp
+base-version: '26.08'
+command: keygrain
+finish-args:
+  - --share=ipc
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --socket=pulseaudio
+  - --device=dri
+  - --talk-name=org.kde.StatusNotifierWatcher
+  - --talk-name=com.canonical.AppMenu.Registrar
+modules:
+  - name: keygrain
+    buildsystem: simple
+    build-commands:
+      - chmod +x keygrain.AppImage
+      - ./keygrain.AppImage --appimage-extract
+      - install -d /app/lib/keygrain
+      - cp -a squashfs-root/. /app/lib/keygrain/
+      - install -Dm755 packaging/flathub/keygrain /app/bin/keygrain
+      - install -Dm644 packaging/flathub/$FLATPAK_ID.desktop /app/share/applications/$FLATPAK_ID.desktop
+      - install -Dm644 desktop/icon.png /app/share/icons/hicolor/256x256/apps/$FLATPAK_ID.png
+    sources:
+      - type: dir
+        path: ../..
+        skip: [.git, .build, dist, node_modules, MokaClick]
+      - type: file
+        only-arches: [x86_64]
+        dest-filename: keygrain.AppImage
+        url: https://github.com/MokaVision/Keygrain/releases/download/v1.4.6/Keygrain-1.4.6-linux-x86_64.AppImage
+        sha256: 26649c204d8ec652a0ed353e1df8b4e2429fae4f59c2abdf99f2506fecb9488d
+      - type: file
+        only-arches: [aarch64]
+        dest-filename: keygrain.AppImage
+        url: https://github.com/MokaVision/Keygrain/releases/download/v1.4.6/Keygrain-1.4.6-linux-arm64.AppImage
+        sha256: bfd895847666d3197def320bf8d87da3666391395ba818d4ce3cff3b351ea7a7
