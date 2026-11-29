@@ -1,0 +1,59 @@
+name: Package Keygrain for Microsoft Store
+
+on:
+  workflow_dispatch:
+    inputs:
+      identity_name:
+        description: Package/Identity/Name from Partner Center
+        required: true
+        type: string
+      publisher:
+        description: Package/Identity/Publisher from Partner Center
+        required: true
+        type: string
+      publisher_display_name:
+        description: Publisher display name from Partner Center
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: windows-2025
+    strategy:
+      matrix:
+        include:
+          - arch: x64
+            compiler: x64
+          - arch: ia32
+            compiler: amd64_x86
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: ${{ matrix.compiler }}
+      - name: Set Store package identity
+        shell: pwsh
+        env:
+          IDENTITY_NAME: ${{ inputs.identity_name }}
+          PUBLISHER: ${{ inputs.publisher }}
+          PUBLISHER_DISPLAY_NAME: ${{ inputs.publisher_display_name }}
+        run: |
+          npm pkg set "build.appx.identityName=$env:IDENTITY_NAME" "build.appx.publisher=$env:PUBLISHER" "build.appx.publisherDisplayName=$env:PUBLISHER_DISPLAY_NAME"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - if: matrix.arch == 'ia32'
+        run: npm pkg set build.electronVersion=43.8.13
+      - run: npm run package -- --win appx --${{ matrix.arch }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: keygrain-store-${{ matrix.arch }}
+          path: dist/desktop/Keygrain-*-store-*.appx
+          if-no-files-found: error

@@ -17,7 +17,7 @@
   "build": {
     "appId": "app.keygrain.desktop",
     "directories": { "output": "dist/desktop", "buildResources": "desktop" },
-    "files": ["desktop/*", "!desktop/key-events*", "!desktop/build-input.cjs", "Shared/Practice/*"],
+    "files": ["desktop/*", "!desktop/appx/**", "!desktop/key-events*", "!desktop/build-input.cjs", "Shared/Practice/*"],
     "extraResources": [
       { "from": "Support/SoundPacks", "to": "SoundPacks" }
     ],
@@ -26,6 +26,11 @@
       "target": "nsis",
       "artifactName": "Keygrain-${version}-windows-${arch}.exe",
       "extraResources": [{ "from": "desktop/key-events.exe", "to": "key-events.exe" }]
+    },
+    "appx": {
+      "applicationId": "Keygrain",
+      "artifactName": "Keygrain-${version}-store-${arch}.${ext}",
+      "capabilities": ["runFullTrust"]
     },
     "linux": {
       "target": "AppImage",
