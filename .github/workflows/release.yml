@@ -73,5 +73,11 @@ jobs:
           RELEASE_TAG: ${{ github.ref_name }}
         run: |
           mv release/Keygrain.zip "release/Keygrain-${RELEASE_TAG#v}-macos-universal.zip"
-          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then exit 0; fi
-          gh release create "$RELEASE_TAG" release/* --verify-tag --generate-notes
+          if draft=$(gh release view "$RELEASE_TAG" --json isDraft --jq .isDraft); then
+            if [[ "$draft" == true ]]; then
+              gh release upload "$RELEASE_TAG" release/* --clobber
+              gh release edit "$RELEASE_TAG" --draft=false --latest
+            fi
+          else
+            gh release create "$RELEASE_TAG" release/* --verify-tag --generate-notes
+          fi
