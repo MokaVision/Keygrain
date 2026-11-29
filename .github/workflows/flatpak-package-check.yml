@@ -14,10 +14,12 @@ jobs:
       - uses: actions/checkout@v5
       - uses: flatpak/flatpak-github-actions/flatpak-builder@v6
         with:
+          cache: false
           bundle: keygrain-dev.flatpak
           manifest-path: packaging/flathub/io.github.MokaVision.Keygrain.yml
       - name: Check runtime dependencies
         run: |
+          flatpak install --user -y ./keygrain-dev.flatpak
           flatpak run --command=sh --user io.github.MokaVision.Keygrain -ec '
             test -x /app/lib/keygrain/keygrain
             test -f /app/lib/keygrain/resources/app.asar
