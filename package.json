@@ -1,7 +1,7 @@
 {
   "name": "keygrain",
   "productName": "Keygrain",
-  "version": "1.4.5",
+  "version": "1.4.6",
   "description": "Offline mechanical keyboard sounds and a typing test.",
   "private": true,
   "main": "desktop/main.cjs",
